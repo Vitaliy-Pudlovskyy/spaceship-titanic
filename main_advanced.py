@@ -9,6 +9,7 @@ from catboost import CatBoostClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 import optuna
+from sklearn.model_selection import train_test_split
 
 df = pd.read_csv('train.csv')
 df[['deck', 'num', 'side']] = df['Cabin'].str.split('/', expand=True)
@@ -150,9 +151,6 @@ test = pd.get_dummies(test)
 lgb     = models['LightGBM']
 logreg  = models['Logistic Regression']
 rf      = models['Random Forest']
-
-
-from sklearn.model_selection import train_test_split
 
 # Розділяємо train ще раз
 X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
